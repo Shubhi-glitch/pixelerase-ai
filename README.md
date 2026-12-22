@@ -1,168 +1,35 @@
-````md
-# ✨ PixelErase AI
+# PixelErase AI
 
-AI-powered background removal web application built with Flask, modern backend architecture, and real-time image processing.
+Removes the background from a photo in the browser, then lets you place the subject on a colour or your own picture. Flask, with the U²-Net model through [`rembg`](https://github.com/danielgatis/rembg).
 
----
+## How it works
 
-# 🚀 Features
+1. The page sends the image to `POST /remove-bg`
+2. `rembg` finds the subject and makes everything else transparent
+3. The result comes back as a PNG, ready to preview, recolour and download
 
-- 🎯 AI Background Removal
-- 🖼 Multi Image Upload Support
-- ⚡ Real-Time Processing
-- 🎨 Custom Background Selection
-- 🌈 Background Color Options
-- 📥 Instant Download
-- 🧠 Modular Flask Backend
-- 🗂 Scalable Project Architecture
-- 💾 Database Integration with SQLAlchemy
-- 🔥 REST API Support
-- 📱 Responsive Modern UI
-
----
-
-# 🏗 Project Architecture
-
-```bash
-PixelErase AI/
-│
-├── app/
-│   ├── routes/
-│   │   └── main_routes.py
-│   │
-│   ├── services/
-│   │   └── bg_remover.py
-│   │
-│   ├── static/
-│   │   ├── css/
-│   │   └── js/
-│   │
-│   ├── templates/
-│   │   └── index.html
-│   │
-│   ├── models.py
-│   └── __init__.py
-│
-├── uploads/
-├── run.py
-├── requirements.txt
-└── README.md
-````
-
----
-
-# 🛠 Tech Stack
-
-## Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-
-## Backend
-
-* Flask
-* Flask Blueprint
-* SQLAlchemy
-
-## AI / Image Processing
-
-* rembg
-* U2Net
-* Pillow
-
-## Database
-
-* SQLite
-
----
-
-# ⚡ Installation
-
-## Clone Repository
+## Run it
 
 ```bash
 git clone https://github.com/Shubhi-glitch/pixelerase-ai.git
-```
-
----
-
-## Open Project
-
-```bash
 cd pixelerase-ai
-```
-
----
-
-## Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
----
-
-## Activate Virtual Environment
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
----
-
-## Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
----
-
-## Run Project
-
-```bash
 python run.py
 ```
 
----
+Open http://localhost:5000. The first image takes longer, because the model is downloaded once.
 
-# 🌐 Application Preview
+## Structure
 
-* Upload Image
-* Remove Background
-* Download HD PNG
-* Add Custom Background
-* Real-Time Processing
+| Path | Contents |
+|---|---|
+| `run.py` | Starts the app |
+| `app/routes/` | Page and API routes |
+| `app/services/bg_remover.py` | Background removal |
+| `app/templates/`, `app/static/` | The page |
+| `app.py` | An earlier single-file version, kept for reference |
 
----
+## Next
 
-# 🔥 Future Improvements
-
-* User Authentication
-* Cloud Storage Integration
-* FastAPI Migration
-* Docker Deployment
-* AWS / Render Deployment
-* AI Image Enhancement
-* Batch Processing
-* Background Blur AI
-
----
-
-# 👩‍💻 Developer
-
-### Shubhi Tiwari
-
-Passionate about AI, Backend Engineering, and Building Scalable Web Applications.
-
----
-
-# ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub.
-
-```
-```
+- Save processed images, so the `/history` route has something to return
+- Limit upload size and check file types on the server
